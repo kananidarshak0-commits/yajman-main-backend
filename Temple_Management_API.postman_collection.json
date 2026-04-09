@@ -1,0 +1,1445 @@
+{
+    "info": {
+        "_postman_id": "temple-management-api",
+        "name": "Temple Management Backend",
+        "description": "Complete API collection for Temple Management System with 41 endpoints (API v1)",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:4000/v1",
+            "type": "string"
+        },
+        {
+            "key": "token",
+            "value": "",
+            "type": "string"
+        }
+    ],
+    "item": [
+        {
+            "name": "Authentication",
+            "description": "User authentication endpoints",
+            "item": [
+                {
+                    "name": "Register",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"username\": \"admin\",\n  \"name\": \"Super Admin\",\n  \"email\": \"admin@temple.com\",\n  \"password\": \"admin123\",\n  \"role\": \"superadmin\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/auth/register",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "auth",
+                                "register"
+                            ]
+                        },
+                        "description": "Register a new user (first user should be superadmin)"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Login",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "var jsonData = pm.response.json();",
+                                    "if (jsonData.data && jsonData.data.token) {",
+                                    "    pm.collectionVariables.set('token', jsonData.data.token);",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"email\": \"admin@temple.com\",\n  \"password\": \"admin123\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/auth/login",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "auth",
+                                "login"
+                            ]
+                        },
+                        "description": "Login and get JWT token (auto-saved to collection variable)"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Current User",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/auth/me",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "auth",
+                                "me"
+                            ]
+                        },
+                        "description": "Get current logged in user info"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Logout",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/auth/logout",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "auth",
+                                "logout"
+                            ]
+                        },
+                        "description": "Logout current user"
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Categories",
+            "description": "Category management (superadmin only)",
+            "item": [
+                {
+                    "name": "Get All Categories",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/categories",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "categories"
+                            ]
+                        },
+                        "description": "Get all categories with form count"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Create Category",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Devotee Management\",\n  \"description\": \"Manage temple devotees and members\",\n  \"status\": \"active\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/categories",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "categories"
+                            ]
+                        },
+                        "description": "Create a new category"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Category by ID",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/categories/:id",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "categories",
+                                ":id"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "id",
+                                    "value": "CATEGORY_ID_HERE"
+                                }
+                            ]
+                        },
+                        "description": "Get single category with all its forms"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update Category",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Devotee Registration\",\n  \"description\": \"Updated description\",\n  \"status\": \"active\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/categories/:id",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "categories",
+                                ":id"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "id",
+                                    "value": "CATEGORY_ID_HERE"
+                                }
+                            ]
+                        },
+                        "description": "Update category details"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Delete Category",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/categories/:id",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "categories",
+                                ":id"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "id",
+                                    "value": "CATEGORY_ID_HERE"
+                                }
+                            ]
+                        },
+                        "description": "Delete category and all its forms (cascade delete)"
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Forms",
+            "description": "Form management (superadmin only)",
+            "item": [
+                {
+                    "name": "Create Form",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"categoryId\": \"CATEGORY_ID_HERE\",\n  \"name\": \"Devotee Registration Form\",\n  \"description\": \"Form to register new devotees\",\n  \"status\": \"active\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/forms",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "forms"
+                            ]
+                        },
+                        "description": "Create a new form under a category"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Form by ID",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/forms/:id",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "forms",
+                                ":id"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "id",
+                                    "value": "FORM_ID_HERE"
+                                }
+                            ]
+                        },
+                        "description": "Get form with all its fields"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Forms by Category",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/forms/category/:categoryId",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "forms",
+                                "category",
+                                ":categoryId"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "categoryId",
+                                    "value": "CATEGORY_ID_HERE"
+                                }
+                            ]
+                        },
+                        "description": "Get all forms in a category"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update Form",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Updated Form Name\",\n  \"description\": \"Updated description\",\n  \"status\": \"active\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/forms/:id",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "forms",
+                                ":id"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "id",
+                                    "value": "FORM_ID_HERE"
+                                }
+                            ]
+                        },
+                        "description": "Update form details"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Delete Form",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/forms/:id",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "forms",
+                                ":id"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "id",
+                                    "value": "FORM_ID_HERE"
+                                }
+                            ]
+                        },
+                        "description": "Delete form and all its fields (cascade delete)"
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Form Fields",
+            "description": "Form field management (superadmin only)",
+            "item": [
+                {
+                    "name": "Create Field",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"formId\": \"FORM_ID_HERE\",\n  \"label\": \"Full Name\",\n  \"fieldType\": \"text\",\n  \"isRequired\": true,\n  \"isActive\": true,\n  \"isEditable\": true,\n  \"validationRules\": {\n    \"minLength\": 2,\n    \"maxLength\": 100\n  },\n  \"orderIndex\": 1\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/form-fields",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "form-fields"
+                            ]
+                        },
+                        "description": "Create a single form field"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Bulk Create Fields",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"formId\": \"FORM_ID_HERE\",\n  \"fields\": [\n    {\n      \"label\": \"Full Name\",\n      \"fieldType\": \"text\",\n      \"isRequired\": true,\n      \"orderIndex\": 1\n    },\n    {\n      \"label\": \"Email\",\n      \"fieldType\": \"email\",\n      \"isRequired\": true,\n      \"orderIndex\": 2\n    },\n    {\n      \"label\": \"Phone Number\",\n      \"fieldType\": \"number\",\n      \"isRequired\": true,\n      \"orderIndex\": 3\n    },\n    {\n      \"label\": \"Gender\",\n      \"fieldType\": \"radio\",\n      \"isRequired\": true,\n      \"options\": [\"Male\", \"Female\", \"Other\"],\n      \"orderIndex\": 4\n    },\n    {\n      \"label\": \"Address\",\n      \"fieldType\": \"textarea\",\n      \"isRequired\": false,\n      \"orderIndex\": 5\n    }\n  ]\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/form-fields/bulk",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "form-fields",
+                                "bulk"
+                            ]
+                        },
+                        "description": "Create multiple fields at once"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Fields by Form",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/form-fields/form/:formId",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "form-fields",
+                                "form",
+                                ":formId"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "formId",
+                                    "value": "FORM_ID_HERE"
+                                }
+                            ]
+                        },
+                        "description": "Get all fields for a form"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update Field",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"label\": \"Updated Label\",\n  \"isRequired\": false,\n  \"isActive\": true\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/form-fields/:id",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "form-fields",
+                                ":id"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "id",
+                                    "value": "FIELD_ID_HERE"
+                                }
+                            ]
+                        },
+                        "description": "Update field properties"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Delete Field",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/form-fields/:id",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "form-fields",
+                                ":id"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "id",
+                                    "value": "FIELD_ID_HERE"
+                                }
+                            ]
+                        },
+                        "description": "Delete a field"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Reorder Fields",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"fields\": [\n    { \"id\": \"FIELD_ID_1\", \"orderIndex\": 1 },\n    { \"id\": \"FIELD_ID_2\", \"orderIndex\": 2 },\n    { \"id\": \"FIELD_ID_3\", \"orderIndex\": 3 }\n  ]\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/form-fields/reorder",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "form-fields",
+                                "reorder"
+                            ]
+                        },
+                        "description": "Reorder fields in a form"
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Users",
+            "description": "User management (superadmin only)",
+            "item": [
+                {
+                    "name": "Get All Users",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/users",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "users"
+                            ]
+                        },
+                        "description": "Get all users"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Create User",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"username\": \"staff_ravi\",\n  \"name\": \"Ravi Kumar\",\n  \"email\": \"ravi@temple.com\",\n  \"password\": \"ravi123\",\n  \"role\": \"user\",\n  \"status\": \"active\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/users",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "users"
+                            ]
+                        },
+                        "description": "Create a new staff user"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get User by ID",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/users/:id",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "users",
+                                ":id"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "id",
+                                    "value": "USER_ID_HERE"
+                                }
+                            ]
+                        },
+                        "description": "Get single user details"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update User",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Ravi Kumar Updated\",\n  \"email\": \"ravi.updated@temple.com\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/users/:id",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "users",
+                                ":id"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "id",
+                                    "value": "USER_ID_HERE"
+                                }
+                            ]
+                        },
+                        "description": "Update user details"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Delete User",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/users/:id",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "users",
+                                ":id"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "id",
+                                    "value": "USER_ID_HERE"
+                                }
+                            ]
+                        },
+                        "description": "Delete user and their permissions"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Reset Password",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"password\": \"newpassword123\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/users/:id/reset-password",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "users",
+                                ":id",
+                                "reset-password"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "id",
+                                    "value": "USER_ID_HERE"
+                                }
+                            ]
+                        },
+                        "description": "Reset user password"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update Status",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"status\": \"inactive\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/users/:id/status",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "users",
+                                ":id",
+                                "status"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "id",
+                                    "value": "USER_ID_HERE"
+                                }
+                            ]
+                        },
+                        "description": "Enable/disable user account"
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Permissions",
+            "description": "Permission management (superadmin only)",
+            "item": [
+                {
+                    "name": "Assign Permissions",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"userId\": \"USER_ID_HERE\",\n  \"permissions\": [\n    {\n      \"categoryId\": \"CATEGORY_ID_HERE\",\n      \"categoryGranted\": true,\n      \"forms\": [\n        {\n          \"formId\": \"FORM_ID_HERE\",\n          \"formGranted\": true,\n          \"canView\": true,\n          \"canAdd\": true,\n          \"canEdit\": true,\n          \"canDelete\": false,\n          \"canEditOwnOnly\": true,\n          \"canDeleteOwnOnly\": true,\n          \"fields\": [\n            {\n              \"fieldId\": \"FIELD_ID_1\",\n              \"isVisible\": true,\n              \"isEditable\": true\n            },\n            {\n              \"fieldId\": \"FIELD_ID_2\",\n              \"isVisible\": true,\n              \"isEditable\": false\n            },\n            {\n              \"fieldId\": \"FIELD_ID_3\",\n              \"isVisible\": false,\n              \"isEditable\": false\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/permissions/assign",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "permissions",
+                                "assign"
+                            ]
+                        },
+                        "description": "Assign complete permissions to a user (replaces existing)"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get User Permissions",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/permissions/user/:userId",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "permissions",
+                                "user",
+                                ":userId"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "userId",
+                                    "value": "USER_ID_HERE"
+                                }
+                            ]
+                        },
+                        "description": "Get all permissions for a user (hierarchical structure)"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get User Accessible Categories",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/permissions/user/:userId/categories",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "permissions",
+                                "user",
+                                ":userId",
+                                "categories"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "userId",
+                                    "value": "USER_ID_HERE"
+                                }
+                            ]
+                        },
+                        "description": "Get categories user can access (for sidebar navigation)"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Form Permission",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/permissions/user/:userId/form/:formId",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "permissions",
+                                "user",
+                                ":userId",
+                                "form",
+                                ":formId"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "userId",
+                                    "value": "USER_ID_HERE"
+                                },
+                                {
+                                    "key": "formId",
+                                    "value": "FORM_ID_HERE"
+                                }
+                            ]
+                        },
+                        "description": "Get specific form permissions with field-level access"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update Permissions",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"permissions\": [\n    {\n      \"id\": \"PERMISSION_ID_HERE\",\n      \"canView\": true,\n      \"canAdd\": true,\n      \"canEdit\": true,\n      \"canDelete\": true\n    }\n  ]\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/permissions/update",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "permissions",
+                                "update"
+                            ]
+                        },
+                        "description": "Update specific permissions without reassigning all"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Delete All User Permissions",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/permissions/user/:userId",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "permissions",
+                                "user",
+                                ":userId"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "userId",
+                                    "value": "USER_ID_HERE"
+                                }
+                            ]
+                        },
+                        "description": "Remove all permissions for a user"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Delete Category Permissions",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/permissions/user/:userId/category/:categoryId",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "permissions",
+                                "user",
+                                ":userId",
+                                "category",
+                                ":categoryId"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "userId",
+                                    "value": "USER_ID_HERE"
+                                },
+                                {
+                                    "key": "categoryId",
+                                    "value": "CATEGORY_ID_HERE"
+                                }
+                            ]
+                        },
+                        "description": "Remove permissions for a specific category"
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Form Data",
+            "description": "Data entry (permission-based access)",
+            "item": [
+                {
+                    "name": "Create Record (Body ID)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"formId\": \"FORM_ID_HERE\",\n  \"data\": {\n    \"Full Name\": \"Ram Patel\",\n    \"Email\": \"ram@example.com\"\n  }\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/form-data",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "form-data"
+                            ]
+                        },
+                        "description": "Create new data entry providing formId in body"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get All Form Data (Query ID)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/form-data?formId=FORM_ID_HERE",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "form-data"
+                            ],
+                            "query": [
+                                {
+                                    "key": "formId",
+                                    "value": "FORM_ID_HERE"
+                                }
+                            ]
+                        },
+                        "description": "Get all data entries using formId query parameter"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get All Form Data",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/form-data/:formId",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "form-data",
+                                ":formId"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "formId",
+                                    "value": "FORM_ID_HERE"
+                                }
+                            ]
+                        },
+                        "description": "Get all data entries (filtered by user permissions)"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Single Record",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/form-data/:formId/:dataId",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "form-data",
+                                ":formId",
+                                ":dataId"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "formId",
+                                    "value": "FORM_ID_HERE"
+                                },
+                                {
+                                    "key": "dataId",
+                                    "value": "DATA_ID_HERE"
+                                }
+                            ]
+                        },
+                        "description": "Get single record details"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Create Record",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"data\": {\n    \"Full Name\": \"Ram Patel\",\n    \"Email\": \"ram@example.com\",\n    \"Phone Number\": \"9876543210\",\n    \"Gender\": \"Male\",\n    \"Address\": \"Ahmedabad, Gujarat\"\n  }\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/form-data/:formId",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "form-data",
+                                ":formId"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "formId",
+                                    "value": "FORM_ID_HERE"
+                                }
+                            ]
+                        },
+                        "description": "Create new data entry (requires canAdd permission)"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update Record",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"data\": {\n    \"Full Name\": \"Ram Patel Updated\",\n    \"Phone Number\": \"9876543211\"\n  }\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/form-data/:formId/:dataId",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "form-data",
+                                ":formId",
+                                ":dataId"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "formId",
+                                    "value": "FORM_ID_HERE"
+                                },
+                                {
+                                    "key": "dataId",
+                                    "value": "DATA_ID_HERE"
+                                }
+                            ]
+                        },
+                        "description": "Update record (requires canEdit permission, respects canEditOwnOnly)"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Delete Record",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/form-data/:formId/:dataId",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "form-data",
+                                ":formId",
+                                ":dataId"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "formId",
+                                    "value": "FORM_ID_HERE"
+                                },
+                                {
+                                    "key": "dataId",
+                                    "value": "DATA_ID_HERE"
+                                }
+                            ]
+                        },
+                        "description": "Delete record (requires canDelete permission, respects canDeleteOwnOnly)"
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Dashboard",
+            "description": "Dashboard statistics",
+            "item": [
+                {
+                    "name": "Super Admin Dashboard",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/dashboard/superadmin",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "dashboard",
+                                "superadmin"
+                            ]
+                        },
+                        "description": "Get system overview (superadmin only)"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "User Dashboard",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/dashboard/user",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "dashboard",
+                                "user"
+                            ]
+                        },
+                        "description": "Get user's accessible categories and stats"
+                    },
+                    "response": []
+                }
+            ]
+        }
+    ]
+}
